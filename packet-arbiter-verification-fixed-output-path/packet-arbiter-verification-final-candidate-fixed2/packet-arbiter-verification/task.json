@@ -1,0 +1,74 @@
+{
+  "task_id": "four-channel-packet-stream-arbiter-verification",
+  "title": "Verify a Four-Channel Packet Stream Arbiter with SystemVerilog and SVA",
+  "primary_artifact": "/app/data/verif/tb_packet_arbiter.sv",
+  "step_limit": 300,
+  "criteria": [
+    {
+      "id": "c1",
+      "statement": "Provides a self-checking scoreboard for accepted input and output transfers, including packet ordering and data integrity.",
+      "points": 3,
+      "measure": {
+        "kind": "judge"
+      },
+      "checks": [
+        "judge:c1"
+      ]
+    },
+    {
+      "id": "c2",
+      "statement": "Verifies packet ownership remains stable from the first accepted beat through the accepted final beat.",
+      "points": 3,
+      "measure": {
+        "kind": "judge"
+      },
+      "checks": [
+        "judge:c2"
+      ]
+    },
+    {
+      "id": "c3",
+      "statement": "Verifies ready/valid stability and correct behavior under output backpressure.",
+      "points": 3,
+      "measure": {
+        "kind": "judge"
+      },
+      "checks": [
+        "judge:c3"
+      ]
+    },
+    {
+      "id": "c4",
+      "statement": "Verifies rotating-priority fairness and the stated bounded-service guarantee.",
+      "points": 3,
+      "measure": {
+        "kind": "judge"
+      },
+      "checks": [
+        "judge:c4"
+      ]
+    },
+    {
+      "id": "c5",
+      "statement": "Provides concurrent SVA properties for reset, handshake stability, packet locking, and legal protocol behavior.",
+      "points": 4,
+      "measure": {
+        "kind": "judge"
+      },
+      "checks": [
+        "judge:c5"
+      ]
+    },
+    {
+      "id": "c6",
+      "statement": "Uses directed corner cases and seeded constrained-random legal traffic rather than one hardcoded schedule.",
+      "points": 4,
+      "measure": {
+        "kind": "judge"
+      },
+      "checks": [
+        "judge:c6"
+      ]
+    }
+  ]
+}
